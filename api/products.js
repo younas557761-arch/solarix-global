@@ -43,7 +43,7 @@ module.exports = async function handler(req, res) {
       description: String(p.description || '').slice(0, 1200), specs: String(p.specs || '').slice(0, 3000),
       price: String(p.price || 'Request a quote').slice(0, 100),
       image: typeof p.image === 'string' ? p.image : '',
-      imageData: typeof p.imageData === 'string' && p.imageData.length < 3300000 ? p.imageData : undefined,
+      imageData: typeof p.imageData === 'string' && p.imageData.length < 700000 ? p.imageData : undefined,
       published: p.published !== false
     }));
     const current = await github('GET');
